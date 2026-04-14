@@ -1,82 +1,69 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>果蔬价格管理系统</title>
-    <style>
-        body {
-            font-family: "Microsoft YaHei";
-            background: #f0f8f5;
-            padding: 30px;
-        }
-        .box {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-        }
-        button {
-            background: #4cb964;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #3aa352;
-        }
-        .list {
-            margin-top: 20px;
-        }
-        .item {
-            padding: 10px;
-            border-bottom: 1px solid #eee;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>果蔬智能管理系统</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);margin:0;padding:30px;min-height:100vh}
+.container{max-width:800px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.15);padding:32px}
+h2{text-align:center;color:#333;margin:0 0 24px;font-size:24px}
+.input-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+input{padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;width:100%}
+button{padding:12px;background:#4f46e5;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+button:hover{background:#4338ca}
+.btn-buy{background:#10b981;padding:6px 12px;font-size:13px}
+.btn-buy:hover{background:#059669}
+.fruit-item{background:#f8fafc;padding:16px;border-radius:12px;margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fruit-item span{font-size:15px;color:#222}
+.fruit-item input{width:100px;padding:8px}
+</style>
 </head>
 <body>
-    <div class="box">
-        <h2>果蔬价格管理系统</h2>
-
-        <input type="text" id="fruit" placeholder="水果名称">
-        <input type="number" id="price" placeholder="价格（元/斤）">
-        <input type="number" id="stock" placeholder="库存（斤）">
-
-        <button onclick="add()">添加水果信息</button>
-
-        <div class="list" id="result"></div>
-    </div>
-
-    <script>
-        function add() {
-            let fruit = document.getElementById("fruit").value;
-            let price = document.getElementById("price").value;
-            let stock = document.getElementById("stock").value;
-
-            if (!fruit || !price || !stock) {
-                alert("请填写完整信息");
-                return;
-            }
-
-            let div = document.createElement("div");
-            div.className = "item";
-            div.innerText = "水果：" + fruit + " ｜ 价格：" + price + " 元/斤 ｜ 库存：" + stock + " 斤";
-            document.getElementById("result").appendChild(div);
-
-            document.getElementById("fruit").value = "";
-            document.getElementById("price").value = "";
-            document.getElementById("stock").value = "";
-        }
-    </script>
+<div class="container">
+<h2>🍎 果蔬智能管理系统</h2>
+<div class="input-group">
+<input id="fname" placeholder="水果名称">
+<input id="price" type="number" placeholder="单价（元/斤）">
+<input id="stock" type="number" placeholder="初始库存">
+</div>
+<button onclick="addFruit()">添加水果</button>
+<div id="list"></div>
+</div>
+<script>
+let fruits=[]
+function addFruit(){
+    let name=document.getElementById("fname").value
+    let p=document.getElementById("price").value
+    let s=document.getElementById("stock").value
+    if(!name||!p||!s){alert("请填写完整信息");return}
+    fruits.push({name,price:parseFloat(p),stock:parseFloat(s)})
+    showList()
+    document.getElementById("fname").value=""
+    document.getElementById("price").value=""
+    document.getElementById("stock").value=""
+}
+function showList(){
+    let html=""
+    for(let i=0;i<fruits.length;i++){
+        let f=fruits[i]
+        html+=`
+        <div class="fruit-item">
+            <span><strong>${f.name}</strong></span>
+            <span>单价：${f.price} 元</span>
+            <span>库存：${f.stock} 斤</span>
+            <input type="number" id="buy${i}" placeholder="购买斤数">
+            <button class="btn-buy" onclick="buy(${i})">购买</button>
+        </div>`
+    }
+    document.getElementById("list").innerHTML=html
+}
+function buy(i){
+    let num=parseFloat(document.getElementById("buy"+i).value)
+    if(isNaN(num)||num<=0){alert("请输入正确数量");return}
+    if(fruits[i].stock<num){alert("库存不足");return}
+    fruits[i].stock-=num;showList()
+}
+</script>
 </body>
 </html>
