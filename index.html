@@ -2,36 +2,81 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>果蔬智能管理系统</title>
+    <title>果蔬价格管理系统</title>
     <style>
-        * {margin: 0; padding: 0; box-sizing: border-box;}
-        body {font-family: "Microsoft Yahei", Arial; background: #f0f5f0; padding: 30px;}
-        .container {max-width: 1000px; margin: 0 auto;}
-        h1 {color: #2d6a4f; text-align: center; margin-bottom: 30px;}
-        .card {background: #fff; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);}
-        h3 {color: #1b4332; margin-bottom: 15px; border-bottom: 2px solid #b7e4c7; padding-bottom: 8px;}
-        .item {display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e9f5e9;}
-        .item:last-child {border: none;}
+        body {
+            font-family: "Microsoft YaHei";
+            background: #f0f8f5;
+            padding: 30px;
+        }
+        .box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        button {
+            background: #4cb964;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #3aa352;
+        }
+        .list {
+            margin-top: 20px;
+        }
+        .item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>果蔬智能管理系统</h1>
+    <div class="box">
+        <h2>果蔬价格管理系统</h2>
 
-        <div class="card">
-            <h3>商品列表</h3>
-            <div class="item"><span>红富士苹果</span><span>¥8.9/斤</span></div>
-            <div class="item"><span>进口香蕉</span><span>¥5.9/斤</span></div>
-            <div class="item"><span>本地菠菜</span><span>¥3.9/斤</span></div>
-            <div class="item"><span>奶油草莓</span><span>¥29.9/盒</span></div>
-        </div>
+        <input type="text" id="fruit" placeholder="水果名称">
+        <input type="number" id="price" placeholder="价格（元/斤）">
+        <input type="number" id="stock" placeholder="库存（斤）">
 
-        <div class="card">
-            <h3>库存预警</h3>
-            <div class="item"><span>苹果</span><span>库存15，需补货</span></div>
-            <div class="item"><span>香蕉</span><span>库存30，正常</span></div>
-            <div class="item"><span>草莓</span><span>库存8，需补货</span></div>
-        </div>
+        <button onclick="add()">添加水果信息</button>
+
+        <div class="list" id="result"></div>
     </div>
+
+    <script>
+        function add() {
+            let fruit = document.getElementById("fruit").value;
+            let price = document.getElementById("price").value;
+            let stock = document.getElementById("stock").value;
+
+            if (!fruit || !price || !stock) {
+                alert("请填写完整信息");
+                return;
+            }
+
+            let div = document.createElement("div");
+            div.className = "item";
+            div.innerText = "水果：" + fruit + " ｜ 价格：" + price + " 元/斤 ｜ 库存：" + stock + " 斤";
+            document.getElementById("result").appendChild(div);
+
+            document.getElementById("fruit").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("stock").value = "";
+        }
+    </script>
 </body>
 </html>
